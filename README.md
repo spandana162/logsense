@@ -24,5 +24,10 @@ python app.py            # http://localhost:8100
 Live mode on a server:  `WATCH_FILE=/var/log/nginx/error.log python app.py`
 
 ## Screenshots
+**Upload a log -> issues grouped by severity with cause and fix:**
+
 ![upload](screenshots/upload.png)
-<!-- add screenshots/live.png after testing live mode on your server -->
+
+**Live mode - new error lines flagged the moment they are written to the log:**
+
+![live](screenshots/live.png)
