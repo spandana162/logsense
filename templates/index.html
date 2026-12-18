@@ -19,5 +19,6 @@ async function go(){const fd=new FormData();fd.append('log',f.files[0]);
  ticket.textContent=r.ticket;
  issues.innerHTML=r.issues.length?r.issues.map(i=>`<p><b class="${i.severity}">[${i.severity}] ${esc(i.name)}</b> - ${i.count} time(s)<br><b>Cause:</b> ${esc(i.cause)}<br><b>Fix:</b> ${esc(i.fix)}</p><pre>${esc(i.examples.join('\n'))}</pre>`).join(''):'None';
  if(r.ai) ai.textContent=r.ai;}
-function startLive(){const es=new EventSource('/live');es.onmessage=e=>{live.textContent+=e.data+'\n';live.scrollTop=1e9};}
+let es=null;
+function startLive(){if(es)return;es=new EventSource('/live');const b=document.querySelector('button[onclick="startLive()"]');b.disabled=true;b.textContent='Watching...';es.onmessage=e=>{live.textContent+=e.data+'\n';live.scrollTop=1e9};}
 </script></body></html>
