@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><title>LogSense</title>
+<style>
+ body{font-family:system-ui,sans-serif;margin:24px;background:#f6f7f9;color:#1a1a1a;max-width:1000px}
+ .card{background:#fff;border-radius:10px;padding:14px;box-shadow:0 1px 3px #0001;margin-bottom:12px}
+ .HIGH{color:#c62828}.MEDIUM{color:#e65100}.LOW{color:#555}
+ pre{background:#111;color:#ddd;padding:10px;border-radius:6px;white-space:pre-wrap;font-size:12px}
+ #live{height:220px;overflow:auto}
+</style></head><body>
+<h1>LogSense</h1><p>Upload a Linux or Nginx log and get the problems, likely cause and fix - like a support ticket.</p>
+<div class="card"><input type="file" id="f"> <button onclick="go()">Analyze</button></div>
+<div class="card"><b>Ticket summary</b><pre id="ticket">-</pre></div>
+<div class="card"><b>Issues found</b><div id="issues">-</div></div>
+<div class="card"><b>AI explanation (optional)</b><pre id="ai">Add GEMINI_API_KEY in .env to turn this on.</pre></div>
+<div class="card"><b>Live watch:</b> {{ watch_file }} <button onclick="startLive()">Start</button><pre id="live"></pre></div>
+<script>
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+async function go(){const fd=new FormData();fd.append('log',f.files[0]);
+ const r=await (await fetch('/analyze',{method:'POST',body:fd})).json();
+ ticket.textContent=r.ticket;
+ issues.innerHTML=r.issues.length?r.issues.map(i=>`<p><b class="${i.severity}">[${i.severity}] ${esc(i.name)}</b> - ${i.count} time(s)<br><b>Cause:</b> ${esc(i.cause)}<br><b>Fix:</b> ${esc(i.fix)}</p><pre>${esc(i.examples.join('\n'))}</pre>`).join(''):'None';
+ if(r.ai) ai.textContent=r.ai;}
+function startLive(){const es=new EventSource('/live');es.onmessage=e=>{live.textContent+=e.data+'\n';live.scrollTop=1e9};}
+</script></body></html>
