@@ -1,0 +1,7 @@
+2026/12/18 10:01:02 [error] 812#812: *41 connect() failed (111: Connection refused) while connecting to upstream, client: 49.37.1.10, server: lab.duckdns.org, request: "GET / HTTP/1.1", upstream: "http://127.0.0.1:5000/"
+2026/12/18 10:01:05 [error] 812#812: *42 connect() failed (111: Connection refused) while connecting to upstream, client: 49.37.1.10, server: lab.duckdns.org, request: "GET /favicon.ico HTTP/1.1"
+2026/12/18 10:03:11 [error] 812#812: *50 lab-backend.internal could not be resolved (3: Host not found), client: 49.37.1.10
+2026/12/18 10:05:40 [crit] 812#812: *61 SSL_do_handshake() failed (SSL: error:0A000086:SSL routines::certificate verify failed)
+2026/12/18 10:09:02 [alert] 812#812: *70 write() to "/var/log/nginx/access.log" failed (28: No space left on device)
+2026/12/18 10:12:33 [error] 812#812: *75 upstream timed out (110: Connection timed out) while reading response header from upstream
+2026/12/18 10:14:00 [emerg] 900#900: bind() to 0.0.0.0:80 failed (98: Address already in use)
