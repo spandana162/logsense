@@ -15,4 +15,4 @@ jobs:
       - name: Install dependencies
         run: pip install flask python-dotenv pytest
       - name: Run tests
-        run: pytest -v
+        run: python -m pytest -v
