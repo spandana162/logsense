@@ -1,5 +1,7 @@
 # LogSense - Smart Log Analyzer for Support Tickets
 
+![tests](https://github.com/spandana162/logsense/actions/workflows/tests.yml/badge.svg)
+
 Reading long server logs is slow. LogSense reads Linux and Nginx logs, finds known problems
 (disk full, out of memory, 502/504 errors, DNS failures, SSL errors, permission issues,
 brute-force SSH logins), groups them, and writes a short **support-ticket summary** with the
@@ -14,6 +16,14 @@ errors in plain English.
 - Auto-generated ticket summary you can paste into a support case
 - Live mode: streams new error lines from `/var/log/nginx/error.log` to the browser
 - 10 rules covering common cloud server problems (see `rules.py`)
+
+## Tests
+14 unit tests (pytest) cover every error rule, severity order and the ticket summary.
+They run automatically on every push with GitHub Actions (`.github/workflows/tests.yml`).
+```bash
+pip install pytest
+pytest -v
+```
 
 ## Run it
 ```bash
